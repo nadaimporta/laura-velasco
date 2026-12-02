@@ -142,3 +142,6 @@
 .lqe-text .section-label { display: block; max-width: 760px; margin: 0 auto 28px; }
 .lqe-text--long p { font-size: 20px; }
 @media (max-width: 860px) { .lqe-text--long p { font-size: 18px; } }
+
+/* Logo en tinta (en la portada va en blanco sobre la foto) */
+.lqe-nav .nav-logo-img { filter: none; }
