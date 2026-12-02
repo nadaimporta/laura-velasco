@@ -145,3 +145,4 @@
 
 /* Logo en tinta (en la portada va en blanco sobre la foto) */
 .lqe-nav .nav-logo-img { filter: none; }
+#pintura, #ceramica { scroll-margin-top: var(--nav-h); }
