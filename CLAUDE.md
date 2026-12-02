@@ -83,6 +83,15 @@ Referencia de diseño: Jadé Fadojutimi — obra a pantalla completa, tipografí
 - **Prensa:** citas en 20px serif itálica, publicación en caps pequeñas.
 - **Contacto:** ¿Hablamos? + email + Instagram. Sin mención a Fundación Benjamín Mehnert (lo decide por exposición).
 
+### Las que escuchan · página de venta (2026-12)
+
+- URL pública: `lauravelasco.me/las-que-escuchan` (`web/las-que-escuchan/`). Enlazada desde Exposiciones.
+- Exposición individual en el Jardí Botànic (Sala Estufa Freda), 20 nov 2026 – 13 abr 2027. Textos de sala de Raquel Bada.
+- Catálogo en `web/las-que-escuchan/lqe.js` (22 obras: Raíz, Sombra, Semilla + 12 cerámicas). Fotos en `web/assets/las-que-escuchan/`.
+- Notion: página «Las que escuchan · Ventas» con tablas **Obras** (estado, precio) y **Reservas**.
+- Funciones de Vercel en `api/`: `/api/obras` lee estado y precio de Notion; `/api/reservar` crea la reserva y marca la obra como «Reservada». Necesitan la variable `NOTION_TOKEN` (integración interna «Web Laura»). Si Notion falla, la reserva cae al email.
+- Vercel está en la cuenta de Jesús (nadaimporta, plan Hobby). En el panel nuevo, las variables están en Settings → Environments → Production.
+
 ### Próximas fases (más allá de la web)
 
 - **Estrategia de prensa:** identificar medios de estilo de vida relevantes, redactar nota de prensa, preparar dossier de artista listo para enviar.
