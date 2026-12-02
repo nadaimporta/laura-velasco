@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Las que escuchan · Laura Velasco</title>
+  <meta name="description" content="Obra a la venta de «Las que escuchan», exposición de Laura Velasco en el Jardí Botànic de València. 20 nov 2026 – 13 abr 2027.">
+  <meta property="og:title" content="Las que escuchan · Laura Velasco">
+  <meta property="og:description" content="Pintura y escultura cerámica. Jardí Botànic de València · Sala Estufa Freda · 20 nov 2026 – 13 abr 2027.">
+  <meta property="og:image" content="https://lauravelasco.me/assets/las-que-escuchan/cartel.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/las-que-escuchan/lqe.css">
+</head>
+<body class="lqe">
+
+  <header class="lqe-nav">
+    <a href="/" class="nav-logo" aria-label="Laura Velasco · inicio">
+      <img src="/assets/icons/logo.svg" alt="Laura Velasco" class="nav-logo-img">
+    </a>
+    <a href="/#exposiciones" class="lqe-back">← Web</a>
+  </header>
+
+  <main>
+    <section class="lqe-hero container">
+      <div class="lqe-hero-text">
+        <span class="section-label">Jardí Botànic de València · Sala Estufa Freda</span>
+        <h1 class="lqe-title">Las que escuchan</h1>
+        <p class="lqe-dates">20 de noviembre de 2026 — 13 de abril de 2027</p>
+        <p class="lqe-intro">Pintura y escultura cerámica de Laura Velasco. Todas las obras de la exposición están a la venta. Si alguna te habla, puedes reservarla aquí y Laura te escribirá personalmente.</p>
+        <nav class="lqe-jump">
+          <a href="#pintura">Obra pictórica</a>
+          <a href="#ceramica">Escultura cerámica</a>
+        </nav>
+      </div>
+      <a class="lqe-hero-img" href="/assets/las-que-escuchan/cartel.jpg" target="_blank" rel="noopener">
+        <img src="/assets/las-que-escuchan/cartel.jpg" alt="Cartel de «Las que escuchan»">
+      </a>
+    </section>
+
+    <section class="lqe-section container" id="pintura">
+      <h2 class="lqe-section-title">Obra pictórica</h2>
+      <div class="lqe-grid" data-group="pintura"></div>
+    </section>
+
+    <section class="lqe-section container" id="ceramica">
+      <h2 class="lqe-section-title">Escultura cerámica</h2>
+      <p class="lqe-note">Son pequeños seres, espíritus de la naturaleza. Todos miden menos de 20 cm. Gres de alta temperatura, modelado y esmaltado a mano, doble cocción.</p>
+      <div class="lqe-grid lqe-grid--small" data-group="ceramica"></div>
+    </section>
+
+    <section class="lqe-foot container">
+      <p>Los precios no incluyen transporte.</p>
+      <p>¿Dudas sobre una obra, envío o forma de pago? <a href="mailto:hola@lauravelasco.me">hola@lauravelasco.me</a></p>
+    </section>
+  </main>
+
+  <!-- Formulario de reserva -->
+  <dialog class="lqe-dialog" id="reserva">
+    <form method="dialog" class="lqe-form" id="reservaForm">
+      <button class="lqe-close" value="cancel" aria-label="Cerrar">×</button>
+      <span class="section-label">Reservar</span>
+      <h3 class="lqe-form-title" id="reservaObra"></h3>
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Teléfono <small>(opcional)</small><input name="telefono" type="tel" autocomplete="tel"></label>
+      <label>Mensaje <small>(opcional)</small><textarea name="mensaje" rows="3"></textarea></label>
+      <button type="submit" class="btn lqe-submit" value="ok">Enviar reserva</button>
+      <p class="lqe-form-help">La reserva no supone ningún pago. Laura te escribirá para confirmarla.</p>
+    </form>
+  </dialog>
+
+  <script src="/las-que-escuchan/lqe.js"></script>
+</body>
+</html>
