@@ -126,17 +126,21 @@ function mailtoReserva(d) {
 }
 
 function thanks(msg) {
-  form.innerHTML = `<button class="lqe-close" value="cancel" aria-label="Cerrar">×</button>
+  form.innerHTML = `<button type="button" class="lqe-close" aria-label="Cerrar">×</button>
     <span class="section-label">Reserva</span>
     <h3 class="lqe-form-title">${esc(current.t)}</h3>
     <p class="lqe-thanks">${msg}</p>`;
 }
 
+// Cerrar: la X, tocar fuera del recuadro o la tecla Esc
+dlg.addEventListener('click', e => {
+  if (e.target.closest('.lqe-close') || e.target === dlg) dlg.close();
+});
+
 const formHTML = form.innerHTML;
 dlg.addEventListener('close', () => { form.innerHTML = formHTML; });
 
 form.addEventListener('submit', async e => {
-  if (e.submitter && e.submitter.value === 'cancel') return;
   e.preventDefault();
   if (!form.reportValidity()) return;
   const d = Object.fromEntries(new FormData(form));
