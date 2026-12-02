@@ -67,10 +67,28 @@ function card(o, i) {
     </article>`;
 }
 
-document.querySelectorAll('[data-group]').forEach(grid => {
-  const g = grid.dataset.group;
-  grid.innerHTML = OBRAS.map((o, i) => (o.g === g || (o.g === 'pintura' && o.t.startsWith(g)) ? card(o, i) : '')).join('');
-});
+function render() {
+  document.querySelectorAll('[data-group]').forEach(grid => {
+    const g = grid.dataset.group;
+    grid.innerHTML = OBRAS.map((o, i) => (o.g === g || (o.g === 'pintura' && o.t.startsWith(g)) ? card(o, i) : '')).join('');
+  });
+}
+render();
+
+// Estado y precios en vivo desde Notion (si no responde, se queda lo de arriba)
+const ESTADO = { Disponible: 'disponible', Reservada: 'reservada', Vendida: 'vendida' };
+fetch('/api/obras')
+  .then(r => (r.ok ? r.json() : Promise.reject()))
+  .then(list => {
+    list.forEach(n => {
+      const o = OBRAS.find(x => x.t === n.t);
+      if (!o) return;
+      if (n.precio) o.p = n.precio;
+      if (ESTADO[n.estado]) o.estado = ESTADO[n.estado];
+    });
+    render();
+  })
+  .catch(() => {});
 
 // Galería de miniaturas
 document.addEventListener('click', e => {
@@ -94,12 +112,7 @@ document.addEventListener('click', e => {
   dlg.showModal();
 });
 
-form.addEventListener('submit', e => {
-  if (e.submitter && e.submitter.value === 'cancel') return;
-  e.preventDefault();
-  if (!form.reportValidity()) return;
-  const d = Object.fromEntries(new FormData(form));
-  // De momento la reserva se envía por email. Más adelante irá directa a Notion.
+function mailtoReserva(d) {
   const subject = `Reserva: ${current.t} · Las que escuchan`;
   const body = [
     `Hola Laura, me gustaría reservar «${current.t}» (${price(current)}).`,
@@ -110,6 +123,45 @@ form.addEventListener('submit', e => {
     d.mensaje ? `\n${d.mensaje}` : '',
   ].filter(Boolean).join('\n');
   window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  dlg.close();
-  form.reset();
+}
+
+function thanks(msg) {
+  form.innerHTML = `<button class="lqe-close" value="cancel" aria-label="Cerrar">×</button>
+    <span class="section-label">Reserva</span>
+    <h3 class="lqe-form-title">${esc(current.t)}</h3>
+    <p class="lqe-thanks">${msg}</p>`;
+}
+
+const formHTML = form.innerHTML;
+dlg.addEventListener('close', () => { form.innerHTML = formHTML; });
+
+form.addEventListener('submit', async e => {
+  if (e.submitter && e.submitter.value === 'cancel') return;
+  e.preventDefault();
+  if (!form.reportValidity()) return;
+  const d = Object.fromEntries(new FormData(form));
+  const btn = form.querySelector('.lqe-submit');
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+  try {
+    const r = await fetch('/api/reservar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...d, obra: current.t }),
+    });
+    if (r.status === 409) {
+      current.estado = 'reservada';
+      render();
+      thanks('Lo sentimos, esta obra acaba de ser reservada. Escribe a Laura si quieres quedar en lista de espera.');
+      return;
+    }
+    if (!r.ok) throw new Error();
+    current.estado = 'reservada';
+    render();
+    thanks('Gracias. Tu reserva está registrada y Laura te escribirá en los próximos días para confirmarla.');
+  } catch {
+    // Si la conexión con Notion falla, la reserva se envía por email
+    mailtoReserva(d);
+    dlg.close();
+  }
 });
