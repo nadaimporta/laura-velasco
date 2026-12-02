@@ -68,7 +68,8 @@ function card(o, i) {
 }
 
 document.querySelectorAll('[data-group]').forEach(grid => {
-  grid.innerHTML = OBRAS.map((o, i) => (o.g === grid.dataset.group ? card(o, i) : '')).join('');
+  const g = grid.dataset.group;
+  grid.innerHTML = OBRAS.map((o, i) => (o.g === g || (o.g === 'pintura' && o.t.startsWith(g)) ? card(o, i) : '')).join('');
 });
 
 // Galería de miniaturas
