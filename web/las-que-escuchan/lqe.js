@@ -23,7 +23,7 @@ const OBRAS = [
   { g: 'ceramica', t: 'Ser del mar', img: ['ser-del-mar-1', 'ser-del-mar-2'] },
   { g: 'ceramica', t: 'Ser de arena', img: ['ser-de-arena'] },
   { g: 'ceramica', t: 'El guardián', img: ['el-guardian-1', 'el-guardian-2', 'el-guardian-3'] },
-  { g: 'ceramica', t: 'Sin título', img: ['sin-titulo'] },
+  { g: 'ceramica', t: 'Dedal', img: ['dedal'] },
   { g: 'ceramica', t: 'Útero', img: ['utero'] },
   { g: 'ceramica', t: 'Ser de marisma', img: ['ser-de-marisma'] },
   { g: 'ceramica', t: 'Dentro', img: ['dentro-1', 'dentro-2'] },
