@@ -8,9 +8,9 @@ const TABLONES = 'Gouache, acrílico, óleo e hilo sobre lienzo de algodón y do
 const GRES = 'Gres de alta temperatura, modelado y esmaltado a mano, doble cocción';
 
 const OBRAS = [
-  { g: 'pintura', t: 'Raíz 1', m: '60 × 50 cm', mat: LIENZO, p: 550, img: ['raiz-1'] },
-  { g: 'pintura', t: 'Raíz 2', m: '60 × 50 cm', mat: LIENZO, p: 550, img: ['raiz-2'] },
-  { g: 'pintura', t: 'Raíz 3', m: '60 × 50 cm', mat: LIENZO, p: 550, img: ['raiz-3'] },
+  { g: 'pintura', t: 'Raíz 1', m: '60 × 50 cm', mat: LIENZO, p: 650, img: ['raiz-1'] },
+  { g: 'pintura', t: 'Raíz 2', m: '60 × 50 cm', mat: LIENZO, p: 650, img: ['raiz-2'] },
+  { g: 'pintura', t: 'Raíz 3', m: '60 × 50 cm', mat: LIENZO, p: 650, img: ['raiz-3'] },
   { g: 'pintura', t: 'Sombra 1', m: '150 × 110 cm', mat: TABLONES, p: 1250, img: ['sombra-1'] },
   { g: 'pintura', t: 'Sombra 2', m: '150 × 110 cm', mat: TABLONES, p: 1250, img: ['sombra-2'] },
   { g: 'pintura', t: 'Sombra 3', m: '150 × 110 cm', mat: TABLONES, p: 1250, img: ['sombra-3'] },
