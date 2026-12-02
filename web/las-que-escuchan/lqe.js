@@ -125,6 +125,25 @@ function mailtoReserva(d) {
   window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+// Aviso por email a Laura (servicio gratuito FormSubmit). Si falla, la reserva ya está en Notion.
+function avisoEmail(d) {
+  fetch('https://formsubmit.co/ajax/' + EMAIL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `Nueva reserva: ${current.t} · Las que escuchan`,
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: d.email,
+      Obra: `${current.t} (${price(current)})`,
+      Nombre: d.nombre,
+      Email: d.email,
+      'Teléfono': d.telefono || '—',
+      Mensaje: d.mensaje || '—',
+    }),
+  }).catch(() => {});
+}
+
 function thanks(msg) {
   form.innerHTML = `<button type="button" class="lqe-close" aria-label="Cerrar">×</button>
     <span class="section-label">Reserva</span>
@@ -160,6 +179,7 @@ form.addEventListener('submit', async e => {
       return;
     }
     if (!r.ok) throw new Error();
+    avisoEmail(d);
     current.estado = 'reservada';
     render();
     thanks('Gracias. Tu reserva está registrada y Laura te escribirá en los próximos días para confirmarla.');
