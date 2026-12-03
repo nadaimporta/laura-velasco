@@ -175,14 +175,14 @@ form.addEventListener('submit', async e => {
     if (r.status === 409) {
       current.estado = 'reservada';
       render();
-      thanks('Lo sentimos, esta obra acaba de ser reservada. Escribe a Laura si quieres quedar en lista de espera.');
+      thanks('Lo siento, esta obra acaba de reservarse. Escríbeme si quieres quedar en lista de espera.');
       return;
     }
     if (!r.ok) throw new Error();
     avisoEmail(d);
     current.estado = 'reservada';
     render();
-    thanks('Gracias. Tu reserva está registrada y Laura te escribirá en los próximos días para confirmarla.');
+    thanks('Gracias. Tu reserva está registrada y te escribiré en los próximos días para confirmarla.');
   } catch {
     // Si la conexión con Notion falla, la reserva se envía por email
     mailtoReserva(d);
