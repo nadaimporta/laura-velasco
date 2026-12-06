@@ -613,6 +613,7 @@ ul { list-style: none; }
   white-space: nowrap;
 }
 .disponible-item { cursor: default; }
+.disponible-link { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; width: 100%; cursor: pointer; }
 .disponible-item:hover .disponible-title { opacity: 0.6; }
 
 .disponible-hover-img {
