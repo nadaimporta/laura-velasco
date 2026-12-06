@@ -92,6 +92,13 @@ Referencia de diseño: Jadé Fadojutimi — obra a pantalla completa, tipografí
 - Funciones de Vercel en `api/`: `/api/obras` lee estado y precio de Notion; `/api/reservar` crea la reserva y marca la obra como «Reservada». Necesitan la variable `NOTION_TOKEN` (integración interna «Web Laura»). Si Notion falla, la reserva cae al email.
 - Vercel está en la cuenta de Jesús (nadaimporta, plan Hobby). En el panel nuevo, las variables están en Settings → Environments → Production.
 
+### Bolas de Navidad · página de venta (2026-12)
+
+- URL pública: `lauravelasco.me/bolas-de-navidad` (`web/bolas-de-navidad/`). Enlazada desde «Obra disponible».
+- Notion: subpágina «Bolas de Navidad · Ventas» (dentro de «Las que escuchan · Ventas») con tablas **Bolas** (Bola, Estado, Precio, Tamaño, Foto, Orden) y **Reservas de bolas**.
+- La lista de bolas sale entera de Notion: una fila nueva con foto aparece sola en la web. Las fotos comprimidas de las bolas 8–12 están en `web/assets/bolas-de-navidad/` y se usan en vez de las de Notion (mapa `FOTOS` en `bolas.js`).
+- Las funciones `api/obras?c=bolas` y `api/reservar` (`coleccion: 'bolas'`) usan la configuración `COLECCIONES` de `api/_notion.js`.
+
 ### Próximas fases (más allá de la web)
 
 - **Estrategia de prensa:** identificar medios de estilo de vida relevantes, redactar nota de prensa, preparar dossier de artista listo para enviar.
