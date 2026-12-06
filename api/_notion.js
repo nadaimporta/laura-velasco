@@ -1,7 +1,11 @@
 // Utilidades para hablar con Notion desde las funciones de Vercel.
 // Necesita la variable de entorno NOTION_TOKEN (secreto de la integración interna).
-const OBRAS_DB = '42a6b3fc28bb8107b904e75b63386e4b';
-const RESERVAS_DB = '42a6b3fc28bb81a198c3c76c5ebc0b06';
+// Cada colección de venta tiene su tabla de obras y su tabla de reservas en Notion.
+const COLECCIONES = {
+  lqe: { obras: '42a6b3fc28bb8107b904e75b63386e4b', reservas: '42a6b3fc28bb81a198c3c76c5ebc0b06', rel: 'Obra' },
+  bolas: { obras: '42e6b3fc28bb81ed833ed45cae7dbdd6', reservas: '42e6b3fc28bb812aaf1dc60b765a9320', rel: 'Bola' },
+};
+const coleccion = c => COLECCIONES[c] || COLECCIONES.lqe;
 
 async function notion(path, body, method = 'POST') {
   const res = await fetch('https://api.notion.com/v1/' + path, {
@@ -20,11 +24,14 @@ async function notion(path, body, method = 'POST') {
 
 const plain = rt => (rt || []).map(t => t.plain_text).join('');
 
-async function listObras() {
+const fileUrl = f => (f.type === 'external' ? f.external.url : f.file.url);
+
+async function listObras(c) {
+  const db = coleccion(c).obras;
   const out = [];
   let cursor;
   do {
-    const r = await notion(`databases/${OBRAS_DB}/query`, {
+    const r = await notion(`databases/${db}/query`, {
       sorts: [{ property: 'Orden', direction: 'ascending' }],
       start_cursor: cursor,
     });
@@ -32,9 +39,11 @@ async function listObras() {
       const pr = p.properties;
       out.push({
         id: p.id,
-        t: plain(pr.Obra && pr.Obra.title),
+        t: plain((Object.values(pr).find(x => x.type === 'title') || {}).title).trim(),
         precio: pr.Precio ? pr.Precio.number : null,
         estado: pr.Estado && pr.Estado.select ? pr.Estado.select.name : 'Disponible',
+        tamano: pr['Tamaño'] ? plain(pr['Tamaño'].rich_text) : '',
+        fotos: pr.Foto ? pr.Foto.files.map(fileUrl) : [],
       });
     }
     cursor = r.has_more ? r.next_cursor : undefined;
@@ -42,4 +51,4 @@ async function listObras() {
   return out;
 }
 
-module.exports = { notion, listObras, RESERVAS_DB };
+module.exports = { notion, listObras, coleccion };

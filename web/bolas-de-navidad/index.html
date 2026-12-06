@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolas de Navidad · Laura Velasco</title>
+  <meta name="description" content="Bolas de Navidad de cerámica pintadas, firmadas y numeradas a mano por Laura Velasco. Edición de 25 unidades.">
+  <meta property="og:title" content="Bolas de Navidad · Laura Velasco">
+  <meta property="og:description" content="Bolas cerámicas pintadas, firmadas y numeradas a mano. 25 unidades.">
+  <meta property="og:image" content="https://lauravelasco.me/assets/bolas-de-navidad/bolas-8-12.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/las-que-escuchan/lqe.css">
+</head>
+<body class="lqe">
+
+  <header class="lqe-nav">
+    <a href="/" class="nav-logo" aria-label="Laura Velasco · inicio">
+      <img src="/assets/icons/logo.svg" alt="Laura Velasco" class="nav-logo-img">
+    </a>
+    <a href="/#obra-disponible" class="lqe-back">← Web</a>
+  </header>
+
+  <main>
+    <section class="lqe-hero container">
+      <div class="lqe-hero-text">
+        <span class="section-label">Edición de 25 unidades</span>
+        <h1 class="lqe-title">Bolas de Navidad</h1>
+        <p class="lqe-intro">Bolas cerámicas pintadas, firmadas y numeradas a mano</p>
+        <p class="lqe-sale">Son bolas de Navidad de cerámica pintadas, numeradas y firmadas a mano con lazo de seda. Hay diferentes tamaños y voy pintando poco a poco. Serán en total 25 unidades con cuatro tamaños distintos disponibles. Van saliendo a la venta según voy pintando.</p>
+        <p class="lqe-sale">Si alguna te gusta, puedes reservarla aquí y te escribiré personalmente.</p>
+        <nav class="lqe-jump">
+          <a href="#bolas">Ver las bolas</a>
+        </nav>
+      </div>
+      <div class="lqe-hero-img">
+        <img src="/assets/bolas-de-navidad/bolas-8-12.jpg" alt="Bolas de Navidad de cerámica pintadas a mano por Laura Velasco">
+      </div>
+    </section>
+
+    <section class="lqe-section container" id="bolas">
+      <h2 class="lqe-section-title">Las bolas</h2>
+      <p class="lqe-note">Cerámica pintada a mano, numerada y firmada, con lazo de seda. Cada bola es única.</p>
+      <div class="lqe-grid lqe-grid--small lqe-grid--bolas" data-group="bolas"></div>
+    </section>
+
+    <section class="lqe-foot container">
+      <p>Los precios no incluyen envío.</p>
+      <p>¿Dudas sobre una bola, el envío o la forma de pago? Escríbeme: <a href="mailto:hola@lauravelasco.me">hola@lauravelasco.me</a></p>
+    </section>
+  </main>
+
+  <!-- Formulario de reserva -->
+  <dialog class="lqe-dialog" id="reserva">
+    <form method="dialog" class="lqe-form" id="reservaForm">
+      <button type="button" class="lqe-close" aria-label="Cerrar">×</button>
+      <span class="section-label">Reservar</span>
+      <h3 class="lqe-form-title" id="reservaObra"></h3>
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Teléfono <small>(opcional)</small><input name="telefono" type="tel" autocomplete="tel"></label>
+      <label>Mensaje <small>(opcional)</small><textarea name="mensaje" rows="3"></textarea></label>
+      <input type="text" name="web" tabindex="-1" autocomplete="off" class="lqe-hp" aria-hidden="true">
+      <button type="submit" class="btn lqe-submit" value="ok">Enviar reserva</button>
+      <p class="lqe-form-help">La reserva no supone ningún pago. Te escribiré para confirmarla.</p>
+    </form>
+  </dialog>
+
+  <script src="/bolas-de-navidad/bolas.js"></script>
+</body>
+</html>
