@@ -156,3 +156,6 @@
 /* Bolas de Navidad: fotos verticales */
 .lqe-grid--bolas .lqe-media { aspect-ratio: 3 / 4; }
 .lqe-grid--bolas .lqe-media img { object-fit: cover; }
+.lqe-hero-img { margin: 0; }
+.lqe-photo-credit { margin-top: 10px; font-size: 11px; letter-spacing: .04em; color: var(--ink-muted); }
+.lqe-photo-credit a { border-bottom: 0.5px solid var(--border-mid); }
