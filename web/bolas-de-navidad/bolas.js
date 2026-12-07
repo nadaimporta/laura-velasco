@@ -4,6 +4,11 @@
 
 const IMG = '/assets/bolas-de-navidad/';
 const FOTOS = {
+  'Bola 2': ['bola-2', 'bola-2-b'],
+  'Bola 3': ['bola-3'],
+  'Bola 4': ['bola-4', 'bola-4-b'],
+  'Bola 5': ['bola-5', 'bola-5-b'],
+  'Bola 6': ['bola-6', 'bola-6-b'],
   'Bola 8': ['bola-8'],
   'Bola 9': ['bola-9', 'bola-9-b'],
   'Bola 10': ['bola-10'],
@@ -12,11 +17,16 @@ const FOTOS = {
 };
 // Si Notion no responde, se muestra esto
 let BOLAS = [
-  { t: 'Bola 8', estado: 'vendida' },
-  { t: 'Bola 9', estado: 'disponible' },
-  { t: 'Bola 10', estado: 'vendida' },
-  { t: 'Bola 11', estado: 'disponible' },
-  { t: 'Bola 12', estado: 'vendida' },
+  { t: 'Bola 2', p: 45, tamano: 'Alargada · 5,5 × 7 cm', estado: 'disponible' },
+  { t: 'Bola 3', p: 47, tamano: 'Redonda · 8 × 8 cm', estado: 'disponible' },
+  { t: 'Bola 4', p: 52, tamano: 'Redonda · 9 × 9 cm', estado: 'disponible' },
+  { t: 'Bola 5', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'disponible' },
+  { t: 'Bola 6', p: 45, tamano: 'Alargada · 5,5 × 7 cm', estado: 'disponible' },
+  { t: 'Bola 8', p: 45, tamano: 'Alargada · 5,5 × 7 cm', estado: 'vendida' },
+  { t: 'Bola 9', p: 45, tamano: 'Alargada · 5,5 × 7 cm', estado: 'disponible' },
+  { t: 'Bola 10', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'vendida' },
+  { t: 'Bola 11', p: 45, tamano: 'Alargada · 5,5 × 7 cm', estado: 'disponible' },
+  { t: 'Bola 12', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'vendida' },
 ];
 
 const STATUS_LABEL = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida' };
