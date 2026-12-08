@@ -1,7 +1,7 @@
 /* Bolas de Navidad · catálogo
    La lista sale de Notion (tabla «Bolas»): número, estado, precio, tamaño y foto.
-   Solo hay dos estados: Disponible y Vendida. «Comprar» abre un email a Laura;
-   no cambia nada en Notion: Laura marca la bola como Vendida cuando la cobra.
+   Estados (los cambia Laura en Notion): Disponible, Reservada y Vendida.
+   «Comprar» abre un email a Laura; no cambia nada en Notion.
    Las bolas con foto en la web usan la de aquí (más ligera); las nuevas, la de Notion. */
 
 const IMG = '/assets/bolas-de-navidad/';
@@ -21,8 +21,8 @@ const FOTOS = {
 // Si Notion no responde, se muestra esto
 let BOLAS = [
   { t: 'Bola 2', p: 45, tamano: 'Alargada · 5,5 × 7 cm', estado: 'disponible' },
-  { t: 'Bola 3', p: 47, tamano: 'Redonda · 8 × 8 cm', estado: 'disponible' },
-  { t: 'Bola 4', p: 52, tamano: 'Redonda · 9 × 9 cm', estado: 'disponible' },
+  { t: 'Bola 3', p: 47, tamano: 'Redonda · 8 × 8 cm', estado: 'reservada' },
+  { t: 'Bola 4', p: 52, tamano: 'Redonda · 9 × 9 cm', estado: 'reservada' },
   { t: 'Bola 5', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'disponible' },
   { t: 'Bola 6', p: 45, tamano: 'Alargada · 5,5 × 7 cm', estado: 'vendida' },
   { t: 'Bola 7', p: 45, tamano: 'Alargada · 5,5 × 7 cm', estado: 'disponible' },
@@ -33,8 +33,9 @@ let BOLAS = [
   { t: 'Bola 12', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'vendida' },
 ];
 
-const STATUS_LABEL = { disponible: 'Disponible', vendida: 'Vendida' };
-const estado = e => (e === 'Vendida' ? 'vendida' : 'disponible');
+const STATUS_LABEL = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida' };
+const ESTADO = { Disponible: 'disponible', Reservada: 'reservada', Vendida: 'vendida' };
+const estado = e => ESTADO[e] || 'disponible';
 const EMAIL = 'hola@lauravelasco.me';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -54,7 +55,7 @@ function mailtoCompra(o) {
 }
 
 function card(o) {
-  const st = o.estado === 'vendida' ? 'vendida' : 'disponible';
+  const st = STATUS_LABEL[o.estado] ? o.estado : 'disponible';
   const imgs = fotos(o);
   const thumbs = imgs.length > 1
     ? `<div class="lqe-thumbs">${imgs.map((src, k) =>
@@ -83,10 +84,11 @@ function card(o) {
     </article>`;
 }
 
-// Primero las disponibles, después las vendidas
+// Primero las disponibles, después reservadas y vendidas
+const RANK = { disponible: 0, reservada: 1, vendida: 2 };
 function render() {
   const grid = document.querySelector('[data-group="bolas"]');
-  const order = [...BOLAS].sort((a, b) => (a.estado === 'vendida') - (b.estado === 'vendida'));
+  const order = [...BOLAS].sort((a, b) => (RANK[a.estado] || 0) - (RANK[b.estado] || 0));
   grid.innerHTML = order.map(card).join('');
 }
 render();
