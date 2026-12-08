@@ -1,6 +1,6 @@
-/* Las que escuchan · catálogo y reservas
-   Estado de cada obra: 'disponible' | 'reservada' | 'vendida'.
-   (Cuando conectemos Notion, este listado se leerá de allí.) */
+/* Las que escuchan · catálogo
+   Estado de cada obra (lo cambia Laura en Notion): 'disponible' | 'reservada' | 'vendida'.
+   «Comprar» abre un email a Laura con la obra ya escrita; no cambia nada en Notion. */
 
 const IMG = '/assets/las-que-escuchan/';
 const LIENZO = 'Gouache, acrílico, óleo e hilo sobre lienzo de algodón y bastidor de madera';
@@ -39,6 +39,17 @@ const EMAIL = 'hola@lauravelasco.me';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const price = o => (o.p ? o.p.toLocaleString('es-ES') + ' €' : 'Precio a consultar');
 
+function mailtoCompra(o) {
+  const subject = `Quiero comprar «${o.t}» · Las que escuchan`;
+  const body = [
+    `Hola Laura, me gustaría comprar «${o.t}» (${price(o)}).`,
+    '',
+    'Nombre:',
+    'Teléfono:',
+  ].join('\n');
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 function card(o, i) {
   const st = o.estado || 'disponible';
   const thumbs = o.img.length > 1
@@ -47,7 +58,7 @@ function card(o, i) {
     : '';
   const meta = o.g === 'pintura' ? `<p class="lqe-meta">${esc(o.m)}<br>${esc(o.mat)}</p>` : '';
   const action = st === 'disponible'
-    ? `<button type="button" class="btn lqe-reserve" data-i="${i}">Reservar</button>`
+    ? `<a class="btn lqe-reserve" href="${esc(mailtoCompra(o))}">Comprar</a>`
     : '';
   return `
     <article class="lqe-card is-${st}">
@@ -97,95 +108,4 @@ document.addEventListener('click', e => {
   const cardEl = b.closest('.lqe-card');
   cardEl.querySelector('.lqe-media img').src = b.dataset.src;
   cardEl.querySelectorAll('.lqe-thumbs button').forEach(x => x.classList.toggle('active', x === b));
-});
-
-// Reserva
-const dlg = document.getElementById('reserva');
-const form = document.getElementById('reservaForm');
-let current = null;
-
-document.addEventListener('click', e => {
-  const b = e.target.closest('.lqe-reserve');
-  if (!b) return;
-  current = OBRAS[b.dataset.i];
-  document.getElementById('reservaObra').textContent = current.t;
-  dlg.showModal();
-});
-
-function mailtoReserva(d) {
-  const subject = `Reserva: ${current.t} · Las que escuchan`;
-  const body = [
-    `Hola Laura, me gustaría reservar «${current.t}» (${price(current)}).`,
-    '',
-    `Nombre: ${d.nombre}`,
-    `Email: ${d.email}`,
-    d.telefono ? `Teléfono: ${d.telefono}` : '',
-    d.mensaje ? `\n${d.mensaje}` : '',
-  ].filter(Boolean).join('\n');
-  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
-// Aviso por email a Laura (servicio gratuito FormSubmit). Si falla, la reserva ya está en Notion.
-function avisoEmail(d) {
-  fetch('https://formsubmit.co/ajax/' + EMAIL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      _subject: `Nueva reserva: ${current.t} · Las que escuchan`,
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: d.email,
-      Obra: `${current.t} (${price(current)})`,
-      Nombre: d.nombre,
-      Email: d.email,
-      'Teléfono': d.telefono || '—',
-      Mensaje: d.mensaje || '—',
-    }),
-  }).catch(() => {});
-}
-
-function thanks(msg) {
-  form.innerHTML = `<button type="button" class="lqe-close" aria-label="Cerrar">×</button>
-    <span class="section-label">Reserva</span>
-    <h3 class="lqe-form-title">${esc(current.t)}</h3>
-    <p class="lqe-thanks">${msg}</p>`;
-}
-
-// Cerrar: la X, tocar fuera del recuadro o la tecla Esc
-dlg.addEventListener('click', e => {
-  if (e.target.closest('.lqe-close') || e.target === dlg) dlg.close();
-});
-
-const formHTML = form.innerHTML;
-dlg.addEventListener('close', () => { form.innerHTML = formHTML; });
-
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!form.reportValidity()) return;
-  const d = Object.fromEntries(new FormData(form));
-  const btn = form.querySelector('.lqe-submit');
-  btn.disabled = true;
-  btn.textContent = 'Enviando…';
-  try {
-    const r = await fetch('/api/reservar', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...d, obra: current.t }),
-    });
-    if (r.status === 409) {
-      current.estado = 'reservada';
-      render();
-      thanks('Lo siento, esta obra acaba de reservarse. Escríbeme si quieres quedar en lista de espera.');
-      return;
-    }
-    if (!r.ok) throw new Error();
-    avisoEmail(d);
-    current.estado = 'reservada';
-    render();
-    thanks('Gracias. Tu reserva está registrada y te escribiré en los próximos días para confirmarla.');
-  } catch {
-    // Si la conexión con Notion falla, la reserva se envía por email
-    mailtoReserva(d);
-    dlg.close();
-  }
 });
