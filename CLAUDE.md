@@ -97,7 +97,8 @@ Referencia de diseño: Jadé Fadojutimi — obra a pantalla completa, tipografí
 - URL pública: `lauravelasco.me/bolas-de-navidad` (`web/bolas-de-navidad/`). Enlazada desde «Obra disponible».
 - Notion: subpágina «Bolas de Navidad · Ventas» (dentro de «Las que escuchan · Ventas») con tablas **Bolas** (Bola, Estado, Precio, Tamaño, Foto, Orden) y **Reservas de bolas**.
 - La lista de bolas sale entera de Notion: una fila nueva con foto aparece sola en la web. Las fotos comprimidas de las bolas 2–12 están en `web/assets/bolas-de-navidad/` y se usan en vez de las de Notion (mapa `FOTOS` en `bolas.js`).
-- Las funciones `api/obras?c=bolas` y `api/reservar` (`coleccion: 'bolas'`) usan la configuración `COLECCIONES` de `api/_notion.js`.
+- `api/obras?c=bolas` usa la configuración `COLECCIONES` de `api/_notion.js`.
+- **Sin reservas (desde 2026-12-08):** solo hay dos estados, Disponible y Vendida. El botón «Comprar» abre un email a hola@lauravelasco.me con la bola ya escrita y no cambia nada en Notion; Laura marca «Vendida» a mano. `api/reservar` rechaza las bolas. Motivo: los avisos por email de FormSubmit no le llegaban.
 
 ### Próximas fases (más allá de la web)
 
