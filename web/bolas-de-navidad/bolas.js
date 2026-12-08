@@ -64,7 +64,7 @@ function card(o) {
   const media = imgs.length ? `<img src="${esc(imgs[0])}" alt="${esc(o.t)}, bola de Navidad de Laura Velasco" loading="lazy">` : '';
   const meta = o.tamano ? `<p class="lqe-meta">${esc(o.tamano)}</p>` : '';
   const action = st === 'disponible'
-    ? `<a class="btn lqe-reserve" href="${esc(mailtoCompra(o))}">Comprar</a>`
+    ? `<a class="btn lqe-reserve" href="${esc(mailtoCompra(o))}" data-t="${esc(o.t)}">Comprar</a>`
     : '';
   return `
     <article class="lqe-card is-${st}">
@@ -109,4 +109,11 @@ document.addEventListener('click', e => {
   const cardEl = b.closest('.lqe-card');
   cardEl.querySelector('.lqe-media img').src = b.dataset.src;
   cardEl.querySelectorAll('.lqe-thumbs button').forEach(x => x.classList.toggle('active', x === b));
+});
+
+// Cuenta en GoatCounter cada clic en «Comprar»
+document.addEventListener('click', e => {
+  const a = e.target.closest('.lqe-reserve');
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  window.goatcounter.count({ path: 'comprar/bolas/' + a.dataset.t, title: 'Comprar · ' + a.dataset.t, event: true });
 });

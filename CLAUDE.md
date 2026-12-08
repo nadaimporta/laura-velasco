@@ -101,6 +101,10 @@ Referencia de diseño: Jadé Fadojutimi — obra a pantalla completa, tipografí
 - `api/obras?c=bolas` usa la configuración `COLECCIONES` de `api/_notion.js`.
 - **Estados:** Disponible, Reservada y Vendida; los cambia Laura a mano en Notion (Reservada = apartada para alguien que aún no ha pagado). El botón «Comprar» abre un email a hola@lauravelasco.me con la bola ya escrita y no cambia nada en Notion. Las reservadas y vendidas no muestran botón.
 
+### Estadísticas
+
+- GoatCounter (gratis, sin cookies): `lauravelasco.goatcounter.com`. Script al final de cada HTML. Los clics en «Comprar» se cuentan como eventos `comprar/bolas/<Bola N>` y `comprar/las-que-escuchan/<obra>`.
+
 ### Próximas fases (más allá de la web)
 
 - **Estrategia de prensa:** identificar medios de estilo de vida relevantes, redactar nota de prensa, preparar dossier de artista listo para enviar.
