@@ -8,8 +8,9 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   const b = req.body || {};
   if (b.web) return res.status(200).json({ ok: true }); // campo trampa anti-spam
-  // Las bolas de Navidad ya no se reservan: se compran por email (la web antigua cae al email).
-  if (b.coleccion === 'bolas') return res.status(410).json({ error: 'sin-reservas' });
+  // Ya no hay reservas desde la web: «Comprar» abre un email a Laura.
+  // Si una página antigua en caché llama aquí, el error hace que caiga al email.
+  return res.status(410).json({ error: 'sin-reservas' });
 
   const nombre = clip(b.nombre, 120);
   const email = clip(b.email, 200);
