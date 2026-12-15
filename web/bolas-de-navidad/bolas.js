@@ -19,6 +19,7 @@ const FOTOS = {
   'Bola 13': ['bola-13', 'bola-13-b'],
   'Bola 14': ['bola-14', 'bola-14-b'],
   'Bola 15': ['bola-15', 'bola-15-b'],
+  'Bola 16': ['bola-16', 'bola-16-b', 'bola-16-c'],
 };
 // Si Notion no responde, se muestra esto
 let BOLAS = [
@@ -35,6 +36,7 @@ let BOLAS = [
   { t: 'Bola 13', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'disponible' },
   { t: 'Bola 14', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'vendida' },
   { t: 'Bola 15', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'disponible' },
+  { t: 'Bola 16', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'disponible' },
 ];
 
 const STATUS_LABEL = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida' };
