@@ -39,7 +39,7 @@ let BOLAS = [
   { t: 'Bola 14', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'vendida' },
   { t: 'Bola 15', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'disponible' },
   { t: 'Bola 16', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'disponible' },
-  { t: 'Bola 17', p: 52, tamano: 'Redonda · 9 × 9 cm', estado: 'disponible' },
+  { t: 'Bola 17', p: 47, tamano: 'Redonda · 8 × 8 cm', estado: 'disponible' },
   { t: 'Bola 18', p: 45, tamano: 'Redonda · 6 × 6 cm', estado: 'disponible' },
 ];
 
